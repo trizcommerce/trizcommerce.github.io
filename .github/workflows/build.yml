@@ -61,8 +61,9 @@ jobs:
         working-directory: work
         env:
           GOOGLE_TOKEN: ${{ steps.gauth.outputs.access_token }}
-          GITHUB_REPOSITORY: trizcommerce/${{ matrix.repo }}   # 달력 구독 주소를 원래 주소로
+        # GITHUB_REPOSITORY 는 env: 로는 못 바꿔서(GitHub 가 무시) 명령 앞에서 바꾼다 — 댓글 여론 최종 연동·달력 구독 주소가 셀러 이름을 여기서 읽음
         run: |
+          export GITHUB_REPOSITORY="trizcommerce/${{ matrix.repo }}"
           python build_app.py
           python pwa_build.py
       - if: env.ON == 'true'
